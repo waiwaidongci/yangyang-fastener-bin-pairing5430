@@ -1,0 +1,89 @@
+{
+  "seed": "starter-data",
+  "rows": [
+    {
+      "id": "n-clip",
+      "kind": "clip",
+      "series": "D3",
+      "slot": "Q5",
+      "finish": "white",
+      "store": "North",
+      "location": [
+        2,
+        2
+      ],
+      "units": 20,
+      "allocated": 4,
+      "panel_mm": 18,
+      "rail_series": [
+        "E4"
+      ],
+      "each_cents": 70
+    },
+    {
+      "id": "n-rail",
+      "kind": "rail",
+      "series": "D3",
+      "slot": "Q5",
+      "finish": "white",
+      "store": "North",
+      "location": [
+        2,
+        2
+      ],
+      "units": 10,
+      "allocated": 2,
+      "span_mm": 800,
+      "each_cents": 390
+    },
+    {
+      "id": "e-rail",
+      "kind": "rail",
+      "series": "E4",
+      "slot": "Q5",
+      "finish": "white",
+      "store": "East",
+      "location": [
+        6,
+        3
+      ],
+      "units": 20,
+      "span_mm": 800,
+      "each_cents": 330
+    },
+    {
+      "id": "hold-rail",
+      "kind": "rail",
+      "series": "D3",
+      "slot": "Q5",
+      "finish": "white",
+      "store": "West",
+      "location": [
+        1,
+        2
+      ],
+      "units": 20,
+      "span_mm": 800,
+      "banned": [
+        "Oldtown"
+      ],
+      "each_cents": 310
+    },
+    {
+      "id": "bad-rail",
+      "kind": "rail",
+      "series": "D3",
+      "slot": "Q5",
+      "finish": "white",
+      "store": "West",
+      "location": [
+        1,
+        2
+      ],
+      "units": 5,
+      "allocated": 6,
+      "span_mm": 800,
+      "each_cents": 310
+    }
+  ]
+}

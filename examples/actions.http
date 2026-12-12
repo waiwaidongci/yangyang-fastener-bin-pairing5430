@@ -1,0 +1,406 @@
+@base = http://127.0.0.1:20506
+
+###
+
+GET {{base}}/health
+
+###
+
+POST {{base}}/v1/actions/stage-rows
+Content-Type: application/json
+
+{
+  "draft": "initial-source",
+  "base_generation": 0,
+  "rows": [
+    {
+      "id": "n-clip",
+      "kind": "clip",
+      "series": "D3",
+      "slot": "Q5",
+      "finish": "white",
+      "store": "North",
+      "location": [
+        2,
+        2
+      ],
+      "units": 20,
+      "allocated": 4,
+      "panel_mm": 18,
+      "rail_series": [
+        "E4"
+      ],
+      "each_cents": 70
+    },
+    {
+      "id": "n-rail",
+      "kind": "rail",
+      "series": "D3",
+      "slot": "Q5",
+      "finish": "white",
+      "store": "North",
+      "location": [
+        2,
+        2
+      ],
+      "units": 10,
+      "allocated": 2,
+      "span_mm": 800,
+      "each_cents": 390
+    },
+    {
+      "id": "e-rail",
+      "kind": "rail",
+      "series": "E4",
+      "slot": "Q5",
+      "finish": "white",
+      "store": "East",
+      "location": [
+        6,
+        3
+      ],
+      "units": 20,
+      "span_mm": 800,
+      "each_cents": 330
+    },
+    {
+      "id": "hold-rail",
+      "kind": "rail",
+      "series": "D3",
+      "slot": "Q5",
+      "finish": "white",
+      "store": "West",
+      "location": [
+        1,
+        2
+      ],
+      "units": 20,
+      "span_mm": 800,
+      "banned": [
+        "Oldtown"
+      ],
+      "each_cents": 310
+    },
+    {
+      "id": "bad-rail",
+      "kind": "rail",
+      "series": "D3",
+      "slot": "Q5",
+      "finish": "white",
+      "store": "West",
+      "location": [
+        1,
+        2
+      ],
+      "units": 5,
+      "allocated": 6,
+      "span_mm": 800,
+      "each_cents": 310
+    }
+  ]
+}
+
+###
+
+POST {{base}}/v1/actions/inspect-draft
+Content-Type: application/json
+
+{
+  "draft": "initial-source"
+}
+
+###
+
+POST {{base}}/v1/actions/publish
+Content-Type: application/json
+
+{
+  "draft": "initial-source",
+  "expected_generation": 0
+}
+
+###
+
+POST {{base}}/v1/actions/pair-shelf-fittings
+Content-Type: application/json
+
+{
+  "query": {
+    "district": "Oldtown",
+    "origin": [
+      0,
+      0
+    ],
+    "destination": [
+      7,
+      2
+    ],
+    "max_blocks": 12,
+    "series": "D3",
+    "alternates": [
+      "E4"
+    ],
+    "finish": "white",
+    "panel_mm": 18,
+    "span_mm": 800,
+    "panels": 4,
+    "limit": 1
+  },
+  "save_receipt": true
+}
+
+###
+
+POST {{base}}/v1/actions/exclude
+Content-Type: application/json
+
+{
+  "id": "n-rail",
+  "expected_epoch": 0,
+  "reason": "源记录核对期间暂停使用"
+}
+
+###
+
+POST {{base}}/v1/actions/pair-shelf-fittings
+Content-Type: application/json
+
+{
+  "query": {
+    "district": "Oldtown",
+    "origin": [
+      0,
+      0
+    ],
+    "destination": [
+      7,
+      2
+    ],
+    "max_blocks": 12,
+    "series": "D3",
+    "alternates": [
+      "E4"
+    ],
+    "finish": "white",
+    "panel_mm": 18,
+    "span_mm": 800,
+    "panels": 4,
+    "limit": 1
+  }
+}
+
+###
+
+POST {{base}}/v1/actions/pair-shelf-fittings
+Content-Type: application/json
+
+{
+  "query": {
+    "district": "Oldtown",
+    "origin": [
+      0,
+      0
+    ],
+    "destination": [
+      7,
+      2
+    ],
+    "max_blocks": 12,
+    "series": "D3",
+    "alternates": [
+      "E4"
+    ],
+    "finish": "white",
+    "panel_mm": 18,
+    "span_mm": 800,
+    "panels": 4,
+    "limit": 1
+  },
+  "expected_epoch": 0
+}
+
+###
+
+POST {{base}}/v1/actions/stage-rows
+Content-Type: application/json
+
+{
+  "draft": "withdraw-item",
+  "base_generation": 1,
+  "rows": [
+    {
+      "id": "n-rail",
+      "op": "withdraw"
+    }
+  ]
+}
+
+###
+
+POST {{base}}/v1/actions/publish
+Content-Type: application/json
+
+{
+  "draft": "withdraw-item",
+  "expected_generation": 1
+}
+
+###
+
+POST {{base}}/v1/actions/rollback
+Content-Type: application/json
+
+{
+  "expected_generation": 2,
+  "target_generation": 1
+}
+
+###
+
+POST {{base}}/v1/actions/pair-shelf-fittings
+Content-Type: application/json
+
+{
+  "query": {
+    "district": "Oldtown",
+    "origin": [
+      0,
+      0
+    ],
+    "destination": [
+      7,
+      2
+    ],
+    "max_blocks": 12,
+    "series": "D3",
+    "alternates": [
+      "E4"
+    ],
+    "finish": "white",
+    "panel_mm": 18,
+    "span_mm": 800,
+    "panels": 4,
+    "limit": 1
+  }
+}
+
+###
+
+POST {{base}}/v1/actions/restore
+Content-Type: application/json
+
+{
+  "id": "n-rail",
+  "expected_epoch": 1,
+  "reason": "数据所有方复核确认可用"
+}
+
+###
+
+POST {{base}}/v1/actions/pair-shelf-fittings
+Content-Type: application/json
+
+{
+  "query": {
+    "district": "Oldtown",
+    "origin": [
+      0,
+      0
+    ],
+    "destination": [
+      7,
+      2
+    ],
+    "max_blocks": 12,
+    "series": "D3",
+    "alternates": [
+      "E4"
+    ],
+    "finish": "white",
+    "panel_mm": 18,
+    "span_mm": 800,
+    "panels": 4,
+    "limit": 1
+  }
+}
+
+###
+
+POST {{base}}/v1/actions/coverage
+Content-Type: application/json
+
+{
+  "generation": 3,
+  "window": 20
+}
+
+###
+
+POST {{base}}/v1/actions/stage-rows
+Content-Type: application/json
+
+{
+  "draft": "pending-amendment",
+  "base_generation": 3,
+  "rows": [
+    {
+      "id": "n-rail",
+      "op": "withdraw"
+    }
+  ]
+}
+
+###
+
+POST {{base}}/v1/actions/trial-release
+Content-Type: application/json
+
+{
+  "draft": "pending-amendment",
+  "expected_generation": 3,
+  "review": "impact-review",
+  "expected_epoch": 2,
+  "queries": [
+    {
+      "district": "Oldtown",
+      "origin": [
+        0,
+        0
+      ],
+      "destination": [
+        7,
+        2
+      ],
+      "max_blocks": 12,
+      "series": "D3",
+      "alternates": [
+        "E4"
+      ],
+      "finish": "white",
+      "panel_mm": 18,
+      "span_mm": 800,
+      "panels": 4,
+      "limit": 1
+    }
+  ]
+}
+
+###
+
+POST {{base}}/v1/actions/publish
+Content-Type: application/json
+
+{
+  "draft": "pending-amendment",
+  "expected_generation": 3,
+  "review": "impact-review"
+}
+
+###
+
+POST {{base}}/v1/actions/review-impact
+Content-Type: application/json
+
+{
+  "review": "impact-review"
+}
